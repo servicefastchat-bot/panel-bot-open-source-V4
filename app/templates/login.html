@@ -1,0 +1,79 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Connexion — {{ org_name or 'Bot Panel' }}{% endblock %}
+
+{% block content %}
+  <div class="flex items-center justify-between">
+    <div>
+      <div class="text-2xl font-bold">Connexion</div>
+      <div class="text-sm muted">Accède à ton panel</div>
+    </div>
+    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-indigo-200">
+      <i class="fa-solid fa-right-to-bracket"></i>
+    </div>
+  </div>
+
+  {% if error %}
+    <div class="mt-6 bg-red-500/10 border border-red-500/25 text-red-200 rounded-xl px-4 py-3 text-sm">
+      <i class="fa-solid fa-triangle-exclamation mr-2"></i>{{ error }}
+    </div>
+  {% endif %}
+
+  <form method="post" action="/login" class="mt-6 space-y-4" id="loginForm">
+    <div>
+      <label class="text-xs muted block mb-1">Nom d’utilisateur</label>
+      <div class="relative">
+        <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 muted-2"></i>
+        <input name="username" required autocomplete="username" class="input w-full rounded-xl pl-10 pr-3 py-3 text-sm text-white placeholder-white/30" placeholder="admin" />
+      </div>
+    </div>
+    <div>
+      <label class="text-xs muted block mb-1">Mot de passe</label>
+      <div class="relative">
+        <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 muted-2"></i>
+        <input type="password" name="password" required autocomplete="current-password" class="input w-full rounded-xl pl-10 pr-10 py-3 text-sm text-white placeholder-white/30" placeholder="••••••••" id="passwordInput" />
+        <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg hover:bg-white/5 muted" onclick="togglePassword()" title="Afficher / masquer">
+          <i class="fa-regular fa-eye" id="eyeIcon"></i>
+          <i class="fa-regular fa-eye-slash hidden" id="eyeOffIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between text-xs muted">
+      <label class="flex items-center gap-2 select-none">
+        <input type="checkbox" name="remember" class="accent-indigo-500" />
+        Se souvenir de moi
+      </label>
+    </div>
+
+    <button type="submit" class="btn w-full rounded-xl py-3 font-semibold text-sm" id="submitBtn">
+      Se connecter
+    </button>
+  </form>
+
+  {% if allow_registration %}
+    <div class="mt-6 text-sm muted">
+      Pas de compte ?
+      <a class="text-indigo-300 hover:text-indigo-200 font-semibold" href="/register">Créer un compte</a>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    function togglePassword() {
+      const input = document.getElementById("passwordInput");
+      const eye = document.getElementById("eyeIcon");
+      const eyeOff = document.getElementById("eyeOffIcon");
+      if (input.type === "password") {
+        input.type = "text";
+        eye.classList.add("hidden");
+        eyeOff.classList.remove("hidden");
+      } else {
+        input.type = "password";
+        eye.classList.remove("hidden");
+        eyeOff.classList.add("hidden");
+      }
+    }
+  </script>
+{% endblock %}

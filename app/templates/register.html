@@ -1,0 +1,53 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Inscription — {{ org_name or 'Bot Panel' }}{% endblock %}
+
+{% block content %}
+  <div class="flex items-center justify-between">
+    <div>
+      <div class="text-2xl font-bold">Inscription</div>
+      <div class="text-sm muted">Créer un compte utilisateur</div>
+    </div>
+    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-indigo-200">
+      <i class="fa-solid fa-user-plus"></i>
+    </div>
+  </div>
+
+  {% if error %}
+    <div class="mt-6 bg-red-500/10 border border-red-500/25 text-red-200 rounded-xl px-4 py-3 text-sm">
+      <i class="fa-solid fa-triangle-exclamation mr-2"></i>{{ error }}
+    </div>
+  {% endif %}
+
+  <form method="post" action="/register" class="mt-6 space-y-4">
+    <div>
+      <label class="text-xs muted block mb-1">Nom d’utilisateur</label>
+      <div class="relative">
+        <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 muted-2"></i>
+        <input name="username" required class="input w-full rounded-xl pl-10 pr-3 py-3 text-sm text-white placeholder-white/30" placeholder="mon_user" />
+      </div>
+    </div>
+    <div>
+      <label class="text-xs muted block mb-1">Email (optionnel)</label>
+      <div class="relative">
+        <i class="fa-regular fa-envelope absolute left-3 top-1/2 -translate-y-1/2 muted-2"></i>
+        <input name="email" class="input w-full rounded-xl pl-10 pr-3 py-3 text-sm text-white placeholder-white/30" placeholder="email@example.com" />
+      </div>
+    </div>
+    <div>
+      <label class="text-xs muted block mb-1">Mot de passe</label>
+      <div class="relative">
+        <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 muted-2"></i>
+        <input type="password" name="password" required class="input w-full rounded-xl pl-10 pr-3 py-3 text-sm text-white placeholder-white/30" placeholder="••••••••" />
+      </div>
+    </div>
+    <button type="submit" class="btn w-full rounded-xl py-3 font-semibold text-sm">
+      Créer le compte
+    </button>
+  </form>
+
+  <div class="mt-6 text-sm muted">
+    Déjà un compte ?
+    <a class="text-indigo-300 hover:text-indigo-200 font-semibold" href="/login">Se connecter</a>
+  </div>
+{% endblock %}
